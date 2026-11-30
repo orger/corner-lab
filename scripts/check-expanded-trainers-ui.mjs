@@ -18,6 +18,7 @@ const trainers = [
   { id: 'square1-ep', branch: 'sq1ep', count: 99 },
   { id: 'skewb-ns2', branch: 'skewbns2', count: 134 },
   { id: 'skewb-first-layer', branch: 'skewbfl', count: 81 },
+  { id: 'winter-variation', branch: 'wv', count: 27 },
 ];
 const ready = () => page.waitForSelector('#trainer-select');
 const stored = () => page.evaluate(async () => (await import('./storage.js')).loadData());
@@ -29,7 +30,7 @@ try {
   await mkdir(output, { recursive: true });
   await page.goto(base);
   await ready();
-  assert.equal(await page.locator('#trainer-select option').count(), 8);
+  assert.equal(await page.locator('#trainer-select option').count(), 9);
   for (const [index, trainer] of trainers.entries()) {
     await page.locator('#trainer-select').selectOption(trainer.id);
     assert(await page.locator('.lte-preview svg').count(), `${trainer.id}: missing preview`);
@@ -41,6 +42,12 @@ try {
       assert.equal((await stored()).skewbfl.settings.selectedCases.length, 80);
       assert.equal(await page.locator('.sq1-preview [data-fixed-sticker]').count(), 3);
       assert((await page.locator('.scramble-block').innerText()).includes('NS NOTATION'));
+    }
+
+    if (trainer.id === 'winter-variation') {
+      assert.equal((await stored()).wv.settings.selectedCases.length, 27);
+      assert.equal(await page.locator('.builder [data-action="lte-grip"]').count(), 0);
+      assert.equal(await page.locator('.sq1-preview .cube3-diagram').count(), 1);
     }
 
     // Select a real alternate algorithm and a full Learning batch. Skewb also
@@ -117,6 +124,11 @@ try {
         if (!isSkewbFirstLayerSolved(applySkewbAlg(state, record.solution))) throw new Error('First-layer result solution failed');
       }
     }, data.attempts);
+    if (trainer.id === 'winter-variation') await page.evaluate(async records => {
+      const { applyAlg, solvedState } = await import('./cube3.js');
+      const { isWinterVariationSolved } = await import('./winter-variation.js');
+      for (const record of records) if (!isWinterVariationSolved(applyAlg(solvedState(), record.scramble + ' ' + record.solution))) throw new Error('WV solution failed');
+    }, data.attempts);
     await navigate('insights');
     assert.equal(await page.locator('[data-progress="set"]').inputValue(), trainer.id);
     assert(await page.locator('.progress-plot svg').count());
@@ -183,7 +195,7 @@ try {
     await fits(`${trainer.id} offline`);
   }
   assert.deepEqual(errors, []);
-  console.log(`PASS: Four independent histories, full backup restore and offline reload. Screenshots and synthetic backup: ${output}`);
+  console.log(`PASS: Five independent histories, full backup restore and offline reload. Screenshots and synthetic backup: ${output}`);
 } finally {
   await browser.close();
 }

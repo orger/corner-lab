@@ -1,12 +1,12 @@
 # Corner Lab user guide
 
 Corner Lab trains 2×2 CLL, EG1, EG2, recognition AUF, finishing AUF, and short
-one-look solutions with the first face on the bottom. It also trains 5×5 last
+one-look solutions with the first face on the bottom. It also trains 3×3 Winter Variation, 5×5 last
 two edges, last two centres, Square-1 cube shape, OBL and EP, and Skewb first layer and NS2.
-Choose one of the eight trainers from the selector beside the
+Choose one of the nine trainers from the selector beside the
 app name. You use your physical cube and record times with the keyboard, a
 button, or manual entry. The following practice instructions describe the 2×2
-trainer; see [5X5-GUIDE.md](5X5-GUIDE.md) for 5×5 practice and
+trainer; see [Winter Variation](#3x3-winter-variation), [5X5-GUIDE.md](5X5-GUIDE.md) for 5×5 practice and
 [Square-1 cube shape](#square-1-cube-shape), [OBL and EP](#square-1-obl-and-ep),
 [Skewb first layer](#skewb-first-layer), and [Skewb NS2](#skewb-ns2) below for their goals and notation.
 
@@ -353,10 +353,11 @@ slowest typical time, most inconsistency, or least practice. Small groups show
 ## Track progress across a complete algorithm set
 
 Open **Insights** in any trainer and use the **Full-set progress** card. Its
-**Full algorithm set** selector offers fourteen choices:
+**Full algorithm set** selector offers fifteen choices:
 
 - 2×2 CLL, EG1, or EG2 individually.
 - CLL + EG1, CLL + EG2, EG1 + EG2, or all three together.
+- 3×3 Winter Variation.
 - 5×5 last two edges or 5×5 last two centres.
 - Square-1 cube shape, OBL, or EP.
 - Skewb first layer or NS2.
@@ -419,7 +420,7 @@ The card always uses the **complete selected algorithm set**, independent of
 the cases currently selected for practice and of the other Insights filters
 below it. Its controls last for the current app session and are not stored in
 saved practice presets. Switching trainer selects that trainer's full set as
-the initial chart choice, while the selector still offers all fourteen choices.
+the initial chart choice, while the selector still offers all fifteen choices.
 Deleting, resetting, importing or changing flags on stored results recalculates
 the chart from the remaining eligible history.
 
@@ -461,7 +462,7 @@ preferred and personal algorithms, saved practices, and all results. **Import
 backup…** validates its structure and personal algorithms before asking to
 replace the current data. Import replaces data; it does not merge histories.
 
-One backup contains all eight trainers. Each retains its own case selection,
+One backup contains all nine trainers. Each retains its own case selection,
 preferred algorithms, settings, practices and results. Backups from older
 versions load with new trainers empty; their recorded times and algorithm text
 are preserved. CSV exports and filtered resets affect the current trainer only.
@@ -535,7 +536,7 @@ recall focus work as in the other trainers. Inspection and solve times are
 recorded separately. Insights includes inspection averages and percentages
 under 15, 12 and 8 seconds, as well as the full-set progress chart and its date
 sliders. Filters, CSV exports and resets apply only to Square-1 results. Full
-backups include all eight trainers. Older backups gain independent empty sections
+backups include all nine trainers. Older backups gain independent empty sections
 for trainers they did not yet contain, while their existing histories stay unchanged.
 
 This mode practises cube-shape recognition and execution. It does not train
@@ -601,6 +602,49 @@ regardless of the selected practice subset. Each practised case contributes
 equally through the mean of its latest up to N eligible solves. Cases with no
 solves are omitted; this chart average is distinct from the clean median used
 for speed-focused practice.
+
+## 3x3 Winter Variation
+
+Select **3×3 · Winter Variation** for all **27 standard cases**. Winter Variation
+inserts the final connected F2L pair and orients the last-layer corners while
+preserving edge orientation. The cross and the other three F2L pairs start
+solved. The basic insertion is included as a normal timed case.
+
+Start fully solved with **white down, yellow up, green front and red right**.
+Apply the entire setup, including any rotations. The final pair belongs in the
+front-right slot; the connected pair starts at the upper front-left corner
+and front edge, in the R U′ R′ insertion grip. Case names use SpeedCubeDB's
+WV numbering; select cases
+individually or by their corner-orientation group and choose a preferred
+algorithm in the case details. The groups count oriented corners among the
+three upper corners outside the connected pair: 3, 2, 1 or 0.
+
+Stop when **all four F2L pairs are solved and the entire top face is yellow**.
+The top-layer side colours may still be permuted: PLL is the next step and is
+outside the timer's goal. Follow any rotations in the displayed solution.
+
+The main diagram shows the actual front, right and upper stickers. Its adjacent
+above view includes strips of the four side faces, so corner orientation is
+visible even at the back and left. The strip labelled Front is nearest you.
+The reference grip is fixed for this trainer.
+
+Moves use standard 3×3 notation: R/L/U/D/F/B turn a face 90° clockwise when
+viewed directly at that face; a prime reverses it and 2 means a half turn.
+Lowercase r/l or Rw/Lw turn two layers. x/y/z rotate the whole cube. M turns
+the middle slice like L, E like D and S like F.
+
+Choose **Disguised scramble** for varied routes to the same WV pattern, or
+**Inverse algorithm** for a direct setup from the chosen solution. Variations
+can change the eventual PLL while preserving the F2L pair and corner pattern.
+The reveal displays the solution for the generated case.
+
+WV has its own selections, algorithm preferences, saved practices and history.
+Learning batches cover each selected case once in random order; recent-speed
+focus uses the same adjustable clean-solve window as other trainers. Both
+start/stop and inspection/solve/stop timing are available, with optional 8s/12s
+inspection cues. Insights includes inspection statistics, filtered resets and
+an equally weighted full-set progress chart with date-range sliders. Backups
+include WV, and older backups gain its default selection with an empty history.
 
 ## Skewb first layer
 

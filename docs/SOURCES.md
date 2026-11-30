@@ -395,7 +395,7 @@ node scripts/build-skewb-catalog.mjs
 node --test tests/skewb.test.js tests/trainer-expansion-storage.test.js
 ```
 
-All eight Corner Lab trainers share timing and statistics code but retain
+All nine Corner Lab trainers share timing and statistics code but retain
 independent histories. Full-set charts average the recent means of individual
 cases with equal weight; practice speed rankings use recent clean medians.
 Neither graph values nor historical algorithm text are rewritten during a
@@ -431,3 +431,44 @@ bottom face, and does not require the whole puzzle to be solved.
 Regenerate with `node scripts/build-skewb-first-layer.mjs` and verify with
 `node --test tests/skewb-first-layer.test.js`. Supplied PDFs and personal data
 are not inputs to this catalogue or included in the public build.
+
+
+## 3×3 Winter Variation
+
+The 27 WV cases and 72 functional algorithm sequences come from
+[SpeedCubeDB's Winter Variation collection](https://speedcubedb.com/a/3x3/WV),
+retrieved on 29 November 2026. The definition and reference insertion grip
+follow [CubeSkills' WV tutorial](https://www.cubeskills.com/tutorials/wv-algorithms).
+No source illustrations or explanatory prose are copied. Corner Lab draws its
+own diagrams from simulated sticker states.
+
+Case IDs WV-01 through WV-27 follow SpeedCubeDB's numbering. Source sequences
+are retained with their original text and alignment metadata, while selectable
+algorithms are aligned to a common **R U′ R′ insertion grip**: white down,
+green front, connected pair at the upper front-left corner and front edge,
+and an open front-right slot. Any required finishing regrip is explicit.
+WV-02 is the basic insertion and is included as a timed case.
+
+The simulator verifies the solved cross and other three F2L pairs, exact last
+pair identity and orientation, oriented edges, and the three remaining upper
+corner orientations. All 27 combinations are covered. Selection groups count
+the oriented upper corners outside the pair: 3 / 2 / 1 / 0, containing
+1 / 6 / 12 / 8 cases respectively. Every offered solution completes F2L and
+makes the entire upper face yellow; final PLL is allowed to vary.
+
+The independent 54-sticker simulator in `app/cube3.js` supports standard face,
+wide, slice and cube-rotation notation. Blind Memo Lab's simulator and storage
+are unchanged. Rebuild the attributed catalogue with
+`node scripts/build-winter-variation.mjs`. Source inputs and the validation
+report are in `scripts/winter-variation-source.json` and
+`scripts/winter-variation-report.json`.
+
+Disguised practice uses 20 prepared routes per case (540 total), each 9–18
+outer turns long. The routes lead to independently varied PLL permutations
+with the selected WV orientation. All are verified against every retained
+algorithm, and none contains a supplied solution's inverse as a substring.
+Generate them with `node scripts/build-winter-variation-scrambles.mjs`.
+The build-time solver is [cubejs](https://github.com/ldez/cubejs), pinned to
+commit `6b3da493894d9aed54f4c8aafccadbe676e745b5`. Its MIT-licensed source and
+copyright notices are retained in `scripts/vendor/cubejs`; the app uses only
+the prepared scramble data and needs no solver download.

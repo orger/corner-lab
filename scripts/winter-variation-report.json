@@ -1,0 +1,17 @@
+{
+  "cases": 27,
+  "algorithms": 72,
+  "source": "SpeedCubeDB · Winter Variation",
+  "sourceUrl": "https://speedcubedb.com/a/3x3/WV",
+  "definitionUrl": "https://www.cubeskills.com/tutorials/wv-algorithms",
+  "retrieved": "2026-11-29",
+  "referenceGrip": "White down, green front; connected pair at UFL + UF; open front-right slot.",
+  "basicInsertion": "R U' R'",
+  "groupCounts": {
+    "3 corners oriented": 1,
+    "2 corners oriented": 6,
+    "1 corner oriented": 12,
+    "0 corners oriented": 8
+  },
+  "rejected": []
+}

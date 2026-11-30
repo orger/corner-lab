@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { rollingSetProgress, progressCoordinates, progressSets, createProgressView } from '../app/progress.js';
 import { CASES_SKEWB_FIRST_LAYER } from '../app/catalog-skewb-first-layer.js';
 import { CASES_SKEWB_NS2 } from '../app/catalog-skewb-ns2.js';
+import { CASES_WINTER_VARIATION } from '../app/catalog-winter-variation.js';
 
 const at = (caseId, seconds, day, extras = {}) => ({ caseId, seconds, createdAt: `2026-10-${String(day).padStart(2, '0')}T12:00:00.000Z`, mode: 'last-layer', timingMode: 'simple', ...extras });
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} should equal ${expected}`);
@@ -192,6 +193,43 @@ test('Skewb first-layer progress weighs the full set equally and keeps NS2 histo
   assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [at('', 0, 3).createdAt]);
   change('set', 'skewb-first-layer');
   view.content({ trainer: 'skewb-first-layer' });
+  assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [2, 3].map(day => at('', 0, day).createdAt));
+  assert.deepEqual(data, before);
+});
+
+test('Winter Variation progress includes all 27 cases, weights recent case means equally and retains zoom dates', () => {
+  const [first, second] = CASES_WINTER_VARIATION, ns2 = CASES_SKEWB_NS2[0];
+  const data = {
+    wv: { settings: { selectedCases: [first.id] }, attempts: [
+      at(first.id, 2, 1), at(first.id, 4, 2), at(second.id, 10, 3), at(first.id, 6, 4),
+      at(ns2.id, 999, 5),
+    ] },
+    skewbns2: { attempts: [at(ns2.id, 30, 1), at(ns2.id, 20, 3)] },
+  };
+  const before = structuredClone(data);
+  const view = createProgressView({ getData: () => data, render() {}, additionalSets: [
+    { id: 'winter-variation', label: '3×3 · Winter Variation', branch: 'wv', cases: CASES_WINTER_VARIATION },
+    { id: 'skewb-ns2', label: 'Skewb · NS2', branch: 'skewbns2', cases: CASES_SKEWB_NS2 },
+  ] });
+  const change = (field, value) => view.change({ target: { dataset: { progress: field }, value } });
+  change('window', '2');
+  const html = view.content({ trainer: 'winter-variation' });
+  const result = view.snapshot().result;
+  assert.equal(view.snapshot().setId, 'winter-variation');
+  assert.equal(result.value, 7.5, 'average each case’s last two solves, then average the contributing cases');
+  assert.equal(result.totalCases, 27);
+  assert.equal(result.contributingCaseCount, 2);
+  assert.equal(result.missingCaseCount, 25);
+  assert.equal(result.points.length, 4, 'foreign trainer IDs cannot contribute');
+  assert.match(html, /2 \/ 27 cases included/);
+  change('range-start', '1');
+  change('range-end', '2');
+  change('set', 'skewb-ns2');
+  view.content({ trainer: 'winter-variation' });
+  assert.equal(view.snapshot().result.value, 25);
+  assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [at('', 0, 3).createdAt]);
+  change('set', 'winter-variation');
+  view.content({ trainer: 'winter-variation' });
   assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [2, 3].map(day => at('', 0, day).createdAt));
   assert.deepEqual(data, before);
 });

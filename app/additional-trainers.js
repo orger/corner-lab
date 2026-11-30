@@ -8,6 +8,9 @@ import { createSkewbDrill, previewSkewbState } from './skewb.js';
 import { skewbSVG } from './skewb-view.js';
 import { CASES_SKEWB_FIRST_LAYER } from './catalog-skewb-first-layer.js';
 import { createSkewbFirstLayerDrill, previewSkewbFirstLayerState } from './skewb-first-layer.js';
+import { CASES_WINTER_VARIATION } from './catalog-winter-variation.js';
+import { createWinterVariationDrill, previewWinterVariationState } from './winter-variation.js';
+import { cubeSVG3 } from './cubeview3.js';
 
 const square1Moves = '(a,b) turns the top and bottom in 30° steps, clockwise when viewed from outside that layer. / slices the right half by 180°. Only slice when both layers have a gap along the cut.';
 const square1Preview = alg => applySquare1Alg(solvedSquare1(), inverseSquare1(alg));
@@ -24,6 +27,30 @@ const oblSource = 'The 185 OBL cases from Malte Ihlefeld’s Alg-Trainers, inclu
 const epSource = 'All 99 edge-permutation cases from Sarah Strong’s Square-1 EP collection: 49 without parity and 50 with parity. Start with both layers oriented and corners permuted; the solved skip is excluded.';
 
 export const ADDITIONAL_TRAINERS = [
+  {
+    id: 'winter-variation', label: '3×3 · Winter Variation', branch: 'wv', cases: CASES_WINTER_VARIATION,
+    options: {
+      kind: 'winter-variation', setId: 'WV', buildDrill: createWinterVariationDrill,
+      previewState: previewWinterVariationState, diagram: cubeSVG3,
+      presentation: {
+        noun: 'Winter Variation', singular: 'WV', title: 'Insert the pair. Skip OLL.', eyebrow: '3 × 3 / WINTER VARIATION',
+        intro: 'Recognise the corner pattern. Finish F2L and orient the last layer together.',
+        sourceNote: 'All 27 Winter Variation cases, including the basic insertion. Three F2L pairs and the cross are solved, with the last pair connected and edges oriented. Algorithms complete F2L and last-layer orientation; PLL is a later step.',
+        libraryTitle: '27 Winter Variation cases. Your selection.', libraryIntro: 'Choose cases by corner orientation, then choose your preferred algorithm for each.',
+        selectionHelp: 'Group by the three upper corners outside the connected pair, or select individual WV cases in the library.',
+        setupTitle: 'SETUP FROM A SOLVED 3 × 3',
+        setupHelp: 'Start fully solved, white down and green front. Apply every turn and rotation shown. The connected pair starts at the upper front-left corner and front edge, ready for the front-right slot.',
+        referenceHelp: 'Start each setup fully solved: yellow up, white down, green front and red right. Keep the illustrated grip when recognising the case and following its solution.',
+        previewHelp: 'The side strips around the top view reveal the corner stickers on all four sides. Finish the last F2L pair and make the whole top yellow, then stop before PLL.',
+        solutionHelp: 'Complete all four F2L pairs and orient the entire top face. PLL is outside this trainer; top-layer side colours do not have to match. Follow any rotations in your chosen algorithm.',
+        caseHelp: 'Every case has three solved F2L pairs, the connected last pair and oriented edges. These choices solve the same corner-orientation pattern from the illustrated grip; their final PLL can differ.',
+        moveHelp: 'R / L / U / D / F / B turn a face 90° clockwise when viewed directly. A prime reverses it; 2 means 180°. Lowercase r/l or Rw/Lw turn two layers. x/y/z rotate the cube. M turns the middle slice like L; E like D and S like F.',
+        providedLabel: 'Inverse algorithm', insightsTitle: 'Recognise WV. Make the insertion flow.',
+        notationHTML: '<p>Winter Variation solves the final connected F2L pair and last-layer orientation together, with all edges already oriented. The 27 cases include the basic insertion; it is still a timed case because the pair needs inserting.</p><p>Start solved, white down and green front. After the setup, three F2L pairs and the cross are solved, with the final pair ready for the front-right slot. Stop with F2L complete and the entire top yellow. PLL can remain unsolved.</p><p><strong>Standard 3×3 notation:</strong> R/L/U/D/F/B are clockwise face turns viewed directly at that face; a prime reverses the turn and 2 means a half turn. Lowercase r/l or Rw/Lw turn two layers. x/y/z are whole-cube rotations. M turns like L, E like D and S like F.</p><p>Disguised scrambles vary the route and last-layer permutation while preserving your selected WV pattern. Inverse algorithm provides a direct setup for your chosen solution. Case numbering follows SpeedCubeDB, with all choices aligned to the CubeSkills R U′ R′ insertion grip. Algorithms are checked with exact 3×3 simulation.</p><p><a href="https://speedcubedb.com/a/3x3/WV" target="_blank" rel="noreferrer">SpeedCubeDB Winter Variation ↗</a></p>',
+        presetHint: 'e.g. WV with one oriented corner', exportName: '3x3-Winter-Variation',
+      },
+    },
+  },
   {
     id: 'square1-obl', label: 'Square‑1 · OBL', branch: 'sq1obl', cases: CASES_SQ1_OBL,
     options: {

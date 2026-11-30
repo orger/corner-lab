@@ -17,6 +17,8 @@ import { ADDITIONAL_TRAINERS } from '../app/additional-trainers.js';
 import { isOBLSolved, isEPSolved } from '../app/square1-last-layer.js';
 import { applySkewbAlg, isSolvedSkewb } from '../app/skewb.js';
 import { isSkewbFirstLayerSolved } from '../app/skewb-first-layer.js';
+import { applyAlg as applyCube3Alg } from '../app/cube3.js';
+import { isWinterVariationSolved } from '../app/winter-variation.js';
 import * as firstFace from '../app/first-face-cases.js';
 import * as cubeview from '../app/cubeview.js';
 import * as stats from '../app/stats.js';
@@ -1277,8 +1279,8 @@ for (const entry of ADDITIONAL_TRAINERS) {
       const current = ui.trainerSnapshot(entry.id).current;
       assert.ok(current, `${entry.id} generated a drill`);
       seen.push(current.case.id);
-      const finalState = entry.id.startsWith('skewb') ? applySkewbAlg(current.state, current.solution) : applySquare1Alg(current.state, current.solution);
-      assert.ok(entry.id === 'skewb-first-layer' ? isSkewbFirstLayerSolved(finalState) : entry.id === 'skewb-ns2' ? isSolvedSkewb(finalState) : entry.id === 'square1-obl' ? isOBLSolved(finalState) : isEPSolved(finalState));
+      const finalState = entry.id === 'winter-variation' ? applyCube3Alg(current.state, current.solution) : entry.id.startsWith('skewb') ? applySkewbAlg(current.state, current.solution) : applySquare1Alg(current.state, current.solution);
+      assert.ok(entry.id === 'winter-variation' ? isWinterVariationSolved(finalState) : entry.id === 'skewb-first-layer' ? isSkewbFirstLayerSolved(finalState) : entry.id === 'skewb-ns2' ? isSolvedSkewb(finalState) : entry.id === 'square1-obl' ? isOBLSolved(finalState) : isEPSolved(finalState));
       if (i < 2) await ui.click('lte-next');
     }
     assert.equal(new Set(seen).size, 3);

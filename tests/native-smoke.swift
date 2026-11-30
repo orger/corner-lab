@@ -44,7 +44,7 @@ struct NativeSmoke {
                 if phase == 0 {
                     guard let details = value as? [String: Any], let id = details["attemptID"] as? String else { fail("Test result did not contain an attempt ID.") }
                     attemptID = id
-                    guard let ids = details["expandedAttemptIDs"] as? [String: String], ids.count == 4 else { fail("New trainer results were not returned.") }
+                    guard let ids = details["expandedAttemptIDs"] as? [String: String], ids.count == 5 else { fail("New trainer results were not returned.") }
                     expandedAttemptIDs = ids
                     phase = 1
                     webView.reload()
@@ -57,7 +57,7 @@ struct NativeSmoke {
                               let png = bitmap.representation(using: .png, properties: [:]) else { fail("Phone layout snapshot failed.") }
                         do { try png.write(to: store.deletingLastPathComponent().appendingPathComponent("phone-layout.png")) }
                         catch { fail("Could not save phone layout snapshot.") }
-                        print("PASS: Native modules, Square-1 OBL/EP and Skewb first layer/NS2, 390px phone layout, UI, bridge, durable save, backup, reload, and isolated data path. Fixture: \(store.path)")
+                        print("PASS: Native modules, Square-1 OBL/EP Skewb first layer/NS2 and 3×3 WV, 390px phone layout, UI, bridge, durable save, backup, reload, and isolated data path. Fixture: \(store.path)")
                         exit(0)
                     }
                 }
@@ -73,12 +73,13 @@ struct NativeSmoke {
     assert(document.querySelector('h1').textContent.includes('corner'), 'Practice UI missing');
     assert(!document.querySelector('.error'), document.querySelector('.error')?.textContent || 'Startup error');
     assert(window.cornerlabNative, 'Native bridge missing');
-    assert(document.querySelector('#trainer-select').options.length === 8, 'Eight trainers must be available');
+    assert(document.querySelector('#trainer-select').options.length === 9, 'Nine trainers must be available');
     const expandedTrainers = [
       { id: 'square1-obl', branch: 'sq1obl', count: 185, seconds: 8.25 },
       { id: 'square1-ep', branch: 'sq1ep', count: 99, seconds: 10.5 },
       { id: 'skewb-ns2', branch: 'skewbns2', count: 134, seconds: 7.1, caseId: 'NS2-132' },
-      { id: 'skewb-first-layer', branch: 'skewbfl', count: 81, seconds: 3.25 }
+      { id: 'skewb-first-layer', branch: 'skewbfl', count: 81, seconds: 3.25 },
+      { id: 'winter-variation', branch: 'wv', count: 27, seconds: 4.75 }
     ];
     const chooseTrainer = id => {
       const select = document.querySelector('#trainer-select');
@@ -140,6 +141,13 @@ struct NativeSmoke {
         const { applySkewbAlg, solvedSkewb } = await import('./skewb.js');
         const { isSkewbFirstLayerSolved } = await import('./skewb-first-layer.js');
         assert(isSkewbFirstLayerSolved(applySkewbAlg(solvedSkewb(), record.scramble + ' ' + record.solution)), 'Native first-layer solution fails');
+      }
+      if (item.id === 'winter-variation') {
+        assert(saved.wv.settings.selectedCases.length === 27, 'All WV cases selected initially');
+        const { applyAlg, solvedState } = await import('./cube3.js');
+        const { isWinterVariationSolved } = await import('./winter-variation.js');
+        assert(isWinterVariationSolved(applyAlg(solvedState(), record.scramble + ' ' + record.solution)), 'WV solution fails');
+        assert(!document.querySelector('.builder [data-action="lte-grip"]'), 'WV uses a fixed reference grip');
       }
       assert(record?.seconds === item.seconds, item.id + ' manual result was not persisted');
       if (item.caseId) assert(record.caseId === item.caseId, 'Added Skewb case did not save its own result');
@@ -224,7 +232,7 @@ struct NativeSmoke {
     assert(document.documentElement.scrollWidth <= innerWidth + 1, 'Shape notes overflow the phone viewport');
     shapeNotes.scrollIntoView({ block: 'center' });
     await wait(100);
-    chooseTrainer('skewb-first-layer');
+    chooseTrainer('winter-variation');
     document.querySelector('.sq1-preview').scrollIntoView({ block: 'center' });
     await wait(100);
     return { phase: 'after-reload', phoneWidth: innerWidth, square1Attempts: loaded.sq1.attempts.length, restoredAttempts: loaded.attempts.length, libraryCards, expandedLibraries };

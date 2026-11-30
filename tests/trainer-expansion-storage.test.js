@@ -4,12 +4,13 @@ import { CASES_SQ1_OBL } from '../app/catalog-square1-obl.js';
 import { CASES_SQ1_EP } from '../app/catalog-square1-ep.js';
 import { CASES_SKEWB_NS2 } from '../app/catalog-skewb-ns2.js';
 import { CASES_SKEWB_FIRST_LAYER } from '../app/catalog-skewb-first-layer.js';
+import { CASES_WINTER_VARIATION } from '../app/catalog-winter-variation.js';
 import { CASES_SQ1 } from '../app/catalog-square1.js';
 import { CASES5 } from '../app/catalog5.js';
 import { CASES_CENTRES } from '../app/catalog-centres.js';
 import { CASES } from '../app/catalog.js';
 import { freshSQ1OBLData, validateSQ1OBLData, freshSQ1EPData, validateSQ1EPData,
-  freshSkewbNS2Data, validateSkewbNS2Data, freshSkewbFirstLayerData, validateSkewbFirstLayerData } from '../app/lte-storage.js';
+  freshSkewbNS2Data, validateSkewbNS2Data, freshSkewbFirstLayerData, validateSkewbFirstLayerData, freshWinterVariationData, validateWinterVariationData } from '../app/lte-storage.js';
 import { freshData, validateData } from '../app/storage.js';
 import { createSkewbDrill } from '../app/skewb.js';
 
@@ -18,6 +19,7 @@ const trainers = [
   { key: 'sq1ep', trainer: 'square1-ep', cases: CASES_SQ1_EP, fresh: freshSQ1EPData, validate: validateSQ1EPData, alignment: true },
   { key: 'skewbns2', trainer: 'skewb-ns2', cases: CASES_SKEWB_NS2, fresh: freshSkewbNS2Data, validate: validateSkewbNS2Data, alignment: false },
   { key: 'skewbfl', trainer: 'skewb-first-layer', cases: CASES_SKEWB_FIRST_LAYER, fresh: freshSkewbFirstLayerData, validate: validateSkewbFirstLayerData, alignment: false },
+  { key: 'wv', trainer: 'winter-variation', cases: CASES_WINTER_VARIATION, fresh: freshWinterVariationData, validate: validateWinterVariationData, alignment: false },
 ];
 function attempt(item) {
   const alg = item.algorithms[0];
@@ -65,6 +67,7 @@ test('new trainers have independent defaults, preferences, saved practices and d
   assert.equal(restored.sq1ep.attempts.length, 1);
   assert.equal(restored.skewbns2.attempts.length, 1);
   assert.equal(restored.skewbfl.attempts.length, 1);
+  assert.equal(restored.wv.attempts.length, 1);
 });
 
 test('version-one backups gain the new branches without changing any existing history', () => {
@@ -123,6 +126,69 @@ test('adding first-layer practice preserves all seven existing trainer histories
   delete restored.skewbfl;
   assert.deepEqual(restored, input);
   assert.equal(JSON.stringify(input), before, 'validation must not mutate the old backup');
+});
+
+test('adding Winter Variation preserves all eight existing trainers and initializes only its new branch', () => {
+  const input = freshData();
+  input.initialized = true;
+  input.trainer = 'skewb-first-layer';
+  delete input.wv;
+  input.settings.selectedCases = ['CLL-S1'];
+  input.settings.strategy = 'slowest';
+  input.settings.slowWindow = 23;
+  input.preferences = { 'CLL-S1': { selected: 'personal-sune', custom: [{ id: 'personal-sune',
+    alg: CASES.find(item => item.id === 'CLL-S1').algorithms[0].alg, source: 'My algorithm' }] } };
+  input.attempts = [{ id: 'old-2x2', caseId: 'CLL-S1', seconds: 2.4,
+    createdAt: '2026-10-04T10:00:00Z', recallFail: true, dnf: false, assisted: false,
+    timingMode: 'simple', inspectionAudio: false, bottomAuf: '', initialAuf: '', finishCaseId: '' }];
+  input.presets = [{ id: 'old-2x2-practice', name: 'My CLL', settings: structuredClone(input.settings) }];
+  for (const [key, item] of [['lte', CASES5[0]], ['ltc', CASES_CENTRES[0]], ['sq1', CASES_SQ1[0]]]) {
+    input[key].settings.selectedCases = [item.id];
+    input[key].settings.strategy = 'learning';
+    input[key].preferences[item.id] = item.algorithms[0].id;
+    input[key].attempts = [attempt(item)];
+    input[key].presets = [{ id: 'old-practice', name: key, settings: structuredClone(input[key].settings) }];
+  }
+  for (const trainer of trainers.filter(item => item.key !== 'wv')) input[trainer.key] = fixture(trainer);
+  input.skewbfl.attempts[0].algorithm = `  ${input.skewbfl.attempts[0].algorithm}  `;
+  const before = structuredClone(input), restored = validateData(JSON.parse(JSON.stringify(input)));
+  assert.deepEqual(restored.wv, freshWinterVariationData());
+  assert.equal(restored.wv.settings.selectedCases.length, 27);
+  assert.equal(restored.wv.attempts.length, 0);
+  delete restored.wv;
+  assert.deepEqual(restored, before);
+  assert.deepEqual(input, before, 'import validation leaves the supplied backup untouched');
+});
+
+test('Winter Variation retains all 27 insertion cases with independent algorithms and conditions', () => {
+  const input = freshData();
+  input.initialized = true;
+  input.trainer = 'winter-variation';
+  const branch = input.wv;
+  assert.equal(branch.settings.selectedCases.length, 27);
+  assert.equal(branch.settings.scrambleStyle, 'disguised');
+  assert.ok(CASES_WINTER_VARIATION.every(item => item.algorithms.every(algorithm => algorithm.alg.trim())));
+  const selected = [CASES_WINTER_VARIATION[0], CASES_WINTER_VARIATION.at(-1)];
+  branch.settings.selectedCases = selected.map(item => item.id);
+  branch.settings.strategy = 'slowest';
+  branch.settings.slowWindow = 17;
+  branch.settings.rankCount = 2;
+  branch.settings.timingMode = 'inspection';
+  branch.settings.inspectionAudio = true;
+  branch.preferences = Object.fromEntries(selected.map(item => [item.id, item.algorithms.at(-1).id]));
+  branch.attempts = selected.map((item, index) => ({ ...attempt(item), id: `wv-result-${index}`,
+    algorithmId: item.algorithms.at(-1).id, algorithm: `  ${item.algorithms.at(-1).alg}  `,
+    scrambleStyle: 'disguised', seconds: 3 + index, inspectionSeconds: 7.5 + index }));
+  branch.presets = [{ id: 'wv-finish', name: 'My WV finishes', settings: structuredClone(branch.settings) }];
+  const restored = validateData(JSON.parse(JSON.stringify(input)));
+  assert.deepEqual(restored, input);
+  assert.deepEqual(restored.wv.presets[0].settings, branch.settings);
+  assert.deepEqual(restored.wv.attempts.map(item => item.inspectionSeconds), [7.5, 8.5]);
+  assert.equal(restored.attempts.length, 0);
+  assert.equal(restored.skewbfl.attempts.length, 0);
+  const invalid = structuredClone(branch);
+  invalid.attempts[0].algorithm = '';
+  assert.throws(() => validateWinterVariationData(invalid), /solve algorithm/);
 });
 
 test('new trainer branches reject malformed roots and cross-trainer selectors and results', () => {

@@ -1,7 +1,7 @@
 /* Only public, bundled app files are cached. Training history stays in storage.js. */
 const CACHE_PREFIX = 'corner-lab-static-';
 // Direct app/ previews keep this source version. build-web assigns a content hash.
-const CACHE_VERSION = 'source-v1.9.0';
+const CACHE_VERSION = 'source-v1.10.0';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 // The web build replaces this list with every published app asset.
 const PRECACHE = [
@@ -14,6 +14,7 @@ const PRECACHE = [
   './catalog-square1-obl.js', './catalog-square1-ep.js', './data-square1-obl.js', './data-square1-ep.js',
   './catalog-skewb-ns2.js', './skewb.js', './skewb-view.js',
   './catalog-skewb-first-layer.js', './skewb-first-layer.js',
+  './cube3.js', './cubeview3.js', './catalog-winter-variation.js', './winter-variation.js', './data-winter-variation.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 const assetURLs = PRECACHE.map(path => new URL(path, self.registration.scope).href);

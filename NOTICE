@@ -37,3 +37,17 @@ https://sarah.cubing.net/square-1/ep
 All 99 non-skip EP cases, including all 50 parity cases, are represented. No
 source website code or diagram images are included. These sources do not
 endorse this application. See docs/SOURCES.md for provenance and validation.
+
+
+3×3 Winter Variation functional algorithm sequences are sourced from
+SpeedCubeDB (https://speedcubedb.com/a/3x3/WV), with the definition and insertion
+reference from CubeSkills (https://www.cubeskills.com/tutorials/wv-algorithms).
+Source numbering, original move text and alignment metadata are retained in
+scripts/winter-variation-source.json and app/catalog-winter-variation.js.
+The 3×3 simulator, diagrams and trainer integration are Corner Lab code.
+
+Winter Variation scramble generation uses cubejs by Petri Lehtinen and
+Ludovic Fernandez (https://github.com/ldez/cubejs), commit
+6b3da493894d9aed54f4c8aafccadbe676e745b5. This build-time dependency is
+distributed under the MIT license; its full license and copyright notice
+are retained in the vendored source under scripts/vendor/cubejs.

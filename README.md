@@ -12,17 +12,17 @@ the matching iPhone website is built in `dist/blind-web`, configured for
 Run `npm run build:blind:mac` to build both versions, or read the
 [Blind Memo Lab guide](docs/BLIND-MEMO-GUIDE.md) for installation and conventions.
 
-An offline trainer for Mac and iPhone covering 2×2 CLL, EG1, EG2, AUF recognition and one-looking; 5×5 last two edges and last two centres; Square-1 cube shape, OBL and EP; and Skewb first layer and NS2.
+An offline trainer for Mac and iPhone covering 2×2 CLL, EG1, EG2, AUF recognition and one-looking; 3×3 Winter Variation; 5×5 last two edges and last two centres; Square-1 cube shape, OBL and EP; and Skewb first layer and NS2.
 
 Choose **Square‑1 · Cube shape** from the trainer menu for all 169 non-cube shape pairs, disguised or inverse setups, independently randomised final layer positions, case selection, timers, learning batches and separate statistics. See the [user guide](docs/USER-GUIDE.md#square-1-cube-shape).
 
-Version **1.9.0** adds **Skewb · First layer**: all **81 legal cases** with the bottom centre and both rear-bottom corners solved. The 80 unsolved cases are selected by default, with an optional solved skip. Choose case subsets and preferred solutions, practise with varied scrambles, and track timing, inspection and full-set progress separately from NS2. Existing histories and preferences are preserved.
+Version **1.10.0** adds **3×3 · Winter Variation** with all **27 cases**, algorithm choices, disguised scrambles, Learning batches and independent timing, inspection and full-set statistics. The goal is to insert the final F2L pair and orient the last layer, leaving PLL. Existing histories and preferences are preserved.
 
 ## Run on iPhone
 
 Web releases target GitHub Pages at `cubing.orger.org`. Updating the source in the existing repository publishes a new version; an installed iPhone app offers an Update button when it is ready.
 
-Once published, open the site in Safari and use **Share → Add to Home Screen**. Open the resulting Corner Lab icon while online and wait for the offline-ready status before practising without a connection. All eight trainers run on the phone, and each device keeps its own history. Use full JSON backups to transfer history from the Mac or protect it against cleared browser data; there is no automatic device sync.
+Once published, open the site in Safari and use **Share → Add to Home Screen**. Open the resulting Corner Lab icon while online and wait for the offline-ready status before practising without a connection. All nine trainers run on the phone, and each device keeps its own history. Use full JSON backups to transfer history from the Mac or protect it against cleared browser data; there is no automatic device sync.
 
 See [iPhone installation and GitHub Pages setup](docs/IPHONE-GITHUB-PAGES.md) for the publishing, domain, offline, and backup steps.
 
@@ -52,6 +52,12 @@ The native app stores data in `~/Library/Application Support/Corner Lab/data.jso
 
 Read [the user guide](docs/USER-GUIDE.md) for details.
 
+## 3×3 Winter Variation
+
+Choose **3×3 · Winter Variation** for all **27 WV cases**, including the basic insertion. Start solved, **white down and green front**. The setup leaves three F2L pairs and the cross solved, with the connected final pair ready for the front-right slot and edges oriented. Finish F2L and make the whole top yellow, then stop; PLL is outside this step.
+
+Select individual cases or corner-orientation groups, choose a preferred algorithm, and practise with disguised or direct inverse setups. The diagrams show actual stickers, with an above view exposing the side stickers of all four upper corners. Learning batches, both timer modes, inspection cues, recent-speed focus, filtered statistics and a separate full-set progress chart work as in the other trainers. See the [Winter Variation guide](docs/USER-GUIDE.md#3x3-winter-variation).
+
 ## 5×5 last-two-edges practice
 
 Select **5 × 5 · Last two edges** in the Trainer selector below the app name. This trainer includes all 13 cases from your supplied table. Each case defaults to its second-column solution and matching first-column setup. The 27 preserved strings also offer optional **Reverse direction** practice and row 3's **Other axis** choice, each with its own matching scramble. The two duplicate names are distinguished by “Rw setup” and “3Lw setup”; original names, parentheses, and half-turn-prime spelling remain in the catalog. Simulation verifies uniform centres and two unpaired edge groups, or one for the regular parity case. Optional varied setups change the moves while reaching exactly the same case.
@@ -60,7 +66,7 @@ Select **5 × 5 · Last two edges** in the Trainer selector below the app name. 
 
 Select **5 × 5 · Last two centres** for the **19 unsolved cases** in your supplied CubeSkills *5x5 L2C Algorithms (Last Two Centers)* PDF. The sheet's solved reference is omitted from timed practice. **Case library** lets you select cases individually or in three groups: **1 centre**, **2 centres**, and **3 centres**, counting displaced pieces on each remaining face. Every case starts with four solved centres and a solved 2×3 front-centre block in the reference grip.
 
-The printed PDF sequence is the solution; its inverse generates the default setup. Optional **Varied equivalent setup** reaches exactly the same pattern using a different sequence. The source's `M` turns only the middle slice in the same direction as `L`; generated setups write this explicitly as `3Lw Lw′`. Diagrams use the app's yellow/green palette for the same patterns shown red/blue in the PDF. Both 5×5 trainers share the timing, inspection cues, practice focus, and filtered statistics tools. Selections, saved practices and histories stay separate for all eight trainers, and full backups include them all. Read the [5×5 guide](docs/5X5-GUIDE.md) for notation and practice details.
+The printed PDF sequence is the solution; its inverse generates the default setup. Optional **Varied equivalent setup** reaches exactly the same pattern using a different sequence. The source's `M` turns only the middle slice in the same direction as `L`; generated setups write this explicitly as `3Lw Lw′`. Diagrams use the app's yellow/green palette for the same patterns shown red/blue in the PDF. Both 5×5 trainers share the timing, inspection cues, practice focus, and filtered statistics tools. Selections, saved practices and histories stay separate for all nine trainers, and full backups include them all. Read the [5×5 guide](docs/5X5-GUIDE.md) for notation and practice details.
 
 ## Square-1 OBL and EP
 
@@ -86,6 +92,7 @@ Solutions use **explicit NS notation**, where uppercase and lowercase letters tu
 - 486 distinct, verified initial algorithm choices; personal choices are checked with exact cube simulation.
 - Complete coverage of all 648 legal upper-layer corner states for each fixed bottom permutation.
 - 36 named first-face patterns in the supplied PDF's 22 families, with its primary 1/3/4/5-move solutions; 9 printed secondary choices are retained in the data catalog.
+- 27 Winter Variation cases, with verified F2L completion and last-layer orientation; PLL is left for the next step.
 - 13 supplied 5×5 last-two-edges cases with 27 direction/axis choices, and 19 CubeSkills last-two-centres cases verified against both pages of the supplied PDF.
 - Square-1 includes 169 cube-shape cases, 185 OBL cases with 641 algorithm choices, and 99 EP cases with 169 choices, including all 50 parity cases.
 - Skewb first layer includes all 81 legal cases with the rear-bottom corners and bottom centre solved, with 80 unsolved cases selected by default.

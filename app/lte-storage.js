@@ -6,8 +6,10 @@ import { CASES_SQ1_OBL } from './catalog-square1-obl.js';
 import { CASES_SQ1_EP } from './catalog-square1-ep.js';
 import { CASES_SKEWB_NS2 } from './catalog-skewb-ns2.js';
 import { CASES_SKEWB_FIRST_LAYER } from './catalog-skewb-first-layer.js';
+import { CASES_WINTER_VARIATION } from './catalog-winter-variation.js';
 import { parseSquare1Alg } from './square1.js';
 import { parseSkewbAlg } from './skewb.js';
+import { parseAlg as parseCube3Alg } from './cube3.js';
 
 const edges = { cases: CASES5, casesById: new Map(CASES5.map(item => [item.id, item])), label: '5×5' };
 const centres = { cases: CASES_CENTRES, casesById: new Map(CASES_CENTRES.map(item => [item.id, item])), label: '5×5 centres' };
@@ -21,6 +23,8 @@ const skewbNS2 = { cases: CASES_SKEWB_NS2, casesById: new Map(CASES_SKEWB_NS2.ma
   scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised' };
 const skewbFirstLayer = { cases: CASES_SKEWB_FIRST_LAYER, casesById: new Map(CASES_SKEWB_FIRST_LAYER.map(item => [item.id, item])), label: 'Skewb first layer', orientations: [''], parseAlgorithm: parseSkewbAlg,
   defaultCases: CASES_SKEWB_FIRST_LAYER.filter(item => !item.isSkip), scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised' };
+const winterVariation = { cases: CASES_WINTER_VARIATION, casesById: new Map(CASES_WINTER_VARIATION.map(item => [item.id, item])), label: '3×3 Winter Variation', orientations: [''], parseAlgorithm: parseCube3Alg,
+  scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised' };
 const orientations = ['', 'y', 'y2', "y'"];
 const timingModes = ['simple', 'inspection'];
 const scrambleStyles = ['provided', 'varied'];
@@ -46,6 +50,7 @@ export const freshSQ1OBLData = () => freshTrainingData(square1OBL);
 export const freshSQ1EPData = () => freshTrainingData(square1EP);
 export const freshSkewbNS2Data = () => freshTrainingData(skewbNS2);
 export const freshSkewbFirstLayerData = () => freshTrainingData(skewbFirstLayer);
+export const freshWinterVariationData = () => freshTrainingData(winterVariation);
 
 function object(value, label, keys) {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
@@ -197,3 +202,4 @@ export const validateSQ1OBLData = value => validateTrainingData(value, square1OB
 export const validateSQ1EPData = value => validateTrainingData(value, square1EP);
 export const validateSkewbNS2Data = value => validateTrainingData(value, skewbNS2);
 export const validateSkewbFirstLayerData = value => validateTrainingData(value, skewbFirstLayer);
+export const validateWinterVariationData = value => validateTrainingData(value, winterVariation);
