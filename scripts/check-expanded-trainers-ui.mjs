@@ -19,6 +19,7 @@ const trainers = [
   { id: 'skewb-ns2', branch: 'skewbns2', count: 134 },
   { id: 'skewb-first-layer', branch: 'skewbfl', count: 81 },
   { id: 'winter-variation', branch: 'wv', count: 27 },
+  { id: 'megaminx', branch: 'megaminx', count: 39 },
 ];
 const ready = () => page.waitForSelector('#trainer-select');
 const stored = () => page.evaluate(async () => (await import('./storage.js')).loadData());
@@ -30,7 +31,7 @@ try {
   await mkdir(output, { recursive: true });
   await page.goto(base);
   await ready();
-  assert.equal(await page.locator('#trainer-select option').count(), 9);
+  assert.equal(await page.locator('#trainer-select option').count(), 10);
   for (const [index, trainer] of trainers.entries()) {
     await page.locator('#trainer-select').selectOption(trainer.id);
     assert(await page.locator('.lte-preview svg').count(), `${trainer.id}: missing preview`);
@@ -50,12 +51,25 @@ try {
       assert.equal(await page.locator('.sq1-preview .cube3-diagram').count(), 1);
     }
 
+    if (trainer.id === 'megaminx') {
+      assert.equal((await stored()).megaminx.settings.selectedCases.length, 39);
+      assert.equal(await page.locator('.builder [data-action="lte-grip"]').count(), 0);
+      assert.equal(await page.locator('.trainer-stage-goal').count(), 1);
+      await navigate('library');
+      for (const [group,count] of Object.entries({EO:3,CO:16,EP:5,CP:15})) {
+        await page.locator('#lte-library-group').selectOption(group);
+        assert.equal(await page.locator('.lte-case').count(), count);
+      }
+      await page.locator('#lte-library-group').selectOption('all');
+    }
+
     // Select a real alternate algorithm and a full Learning batch. Skewb also
     // exercises each easy case added after the original 131-case catalogue.
     const selected = await page.evaluate(async id => {
       const { ADDITIONAL_TRAINERS } = await import('./additional-trainers.js');
       const cases = ADDITIONAL_TRAINERS.find(item => item.id === id).cases;
       const first = cases.find(item => item.algorithms.length > 1 && !item.isSkip);
+      if (id === 'megaminx') return ['EO','CO','EP','CP'].map(group => cases.find(item => item.group === group).id);
       if (!first) throw new Error('No algorithm alternatives for ' + id);
       return id === 'skewb-ns2' ? [first.id, 'NS2-132', 'NS2-133', 'NS2-134']
         : id === 'skewb-first-layer' ? [first.id, cases.find(item => item.id !== first.id && !item.isSkip).id, cases.find(item => item.isSkip).id]
@@ -74,9 +88,10 @@ try {
     for (const id of selected) await page.locator(`[data-lte-case="${id}"]`).check();
     await page.locator(`[data-action="lte-detail"][data-id="${selected[0]}"]`).click();
     assert(await page.locator('.modal svg').count());
-    const alternate = page.locator('.modal [name="lte-algorithm"]:not(:checked)').first();
+    const alternate = page.locator(trainer.id === 'megaminx' ? '.modal [name="lte-algorithm"]' : '.modal [name="lte-algorithm"]:not(:checked)').first();
     const algorithmId = await alternate.inputValue();
     await page.locator(`.modal [name="lte-algorithm"][value="${algorithmId}"]`).check();
+    if (trainer.id === 'megaminx') await page.locator('.modal [data-action="lte-choose-alg"]').first().click();
     await page.locator('.modal [data-action="close-modal"]').last().click();
     await page.locator('[data-action="lte-start"]').click();
     await page.locator('[data-lte-setting="strategy"]').selectOption('learning');
@@ -129,11 +144,25 @@ try {
       const { isWinterVariationSolved } = await import('./winter-variation.js');
       for (const record of records) if (!isWinterVariationSolved(applyAlg(solvedState(), record.scramble + ' ' + record.solution))) throw new Error('WV solution failed');
     }, data.attempts);
+    if (trainer.id === 'megaminx') await page.evaluate(async records => {
+      const { applyMegaminxAlg, solvedMegaminx, isMegaminxStageSolved } = await import('./megaminx.js');
+      for (const record of records) {
+        if (!isMegaminxStageSolved(applyMegaminxAlg(solvedMegaminx(), record.scramble + ' ' + record.solution), record.group.toLowerCase())) throw new Error('Megaminx solution failed');
+        if (!['','U','U2',"U'","U2'"].includes(record.initialAuf)) throw new Error('Missing starting alignment');
+      }
+    }, data.attempts);
     await navigate('insights');
     assert.equal(await page.locator('[data-progress="set"]').inputValue(), trainer.id);
     assert(await page.locator('.progress-plot svg').count());
     assert((await page.locator('.inspection-stats').innerText()).toLowerCase().includes('under 12 seconds'));
     assert((await page.locator('.progress-coverage-value').innerText()).includes(`${selected.length} / ${trainer.count}`));
+    if (trainer.id === 'megaminx') {
+      for (const [stage,count] of Object.entries({eo:3,co:16,ep:5,cp:15})) {
+        await page.locator('[data-progress="set"]').selectOption('megaminx-' + stage);
+        assert((await page.locator('.progress-coverage-value').innerText()).includes(`1 / ${count}`));
+      }
+      await page.locator('[data-progress="set"]').selectOption('megaminx');
+    }
     await page.locator('[data-progress="range-start"]').press('End');
     const dateBefore = await page.locator('[data-progress="range-start"]').getAttribute('aria-valuetext');
     await page.locator('[data-progress="clean"]').check();
@@ -195,7 +224,7 @@ try {
     await fits(`${trainer.id} offline`);
   }
   assert.deepEqual(errors, []);
-  console.log(`PASS: Five independent histories, full backup restore and offline reload. Screenshots and synthetic backup: ${output}`);
+  console.log(`PASS: Six independent histories, full backup restore and offline reload. Screenshots and synthetic backup: ${output}`);
 } finally {
   await browser.close();
 }

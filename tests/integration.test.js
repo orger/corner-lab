@@ -19,6 +19,7 @@ import { applySkewbAlg, isSolvedSkewb } from '../app/skewb.js';
 import { isSkewbFirstLayerSolved } from '../app/skewb-first-layer.js';
 import { applyAlg as applyCube3Alg } from '../app/cube3.js';
 import { isWinterVariationSolved } from '../app/winter-variation.js';
+import { applyMegaminxAlg, isMegaminxStageSolved } from '../app/megaminx.js';
 import * as firstFace from '../app/first-face-cases.js';
 import * as cubeview from '../app/cubeview.js';
 import * as stats from '../app/stats.js';
@@ -1279,8 +1280,8 @@ for (const entry of ADDITIONAL_TRAINERS) {
       const current = ui.trainerSnapshot(entry.id).current;
       assert.ok(current, `${entry.id} generated a drill`);
       seen.push(current.case.id);
-      const finalState = entry.id === 'winter-variation' ? applyCube3Alg(current.state, current.solution) : entry.id.startsWith('skewb') ? applySkewbAlg(current.state, current.solution) : applySquare1Alg(current.state, current.solution);
-      assert.ok(entry.id === 'winter-variation' ? isWinterVariationSolved(finalState) : entry.id === 'skewb-first-layer' ? isSkewbFirstLayerSolved(finalState) : entry.id === 'skewb-ns2' ? isSolvedSkewb(finalState) : entry.id === 'square1-obl' ? isOBLSolved(finalState) : isEPSolved(finalState));
+      const finalState = entry.id === 'megaminx' ? applyMegaminxAlg(current.state, current.solution) : entry.id === 'winter-variation' ? applyCube3Alg(current.state, current.solution) : entry.id.startsWith('skewb') ? applySkewbAlg(current.state, current.solution) : applySquare1Alg(current.state, current.solution);
+      assert.ok(entry.id === 'megaminx' ? isMegaminxStageSolved(finalState, current.case.stage) : entry.id === 'winter-variation' ? isWinterVariationSolved(finalState) : entry.id === 'skewb-first-layer' ? isSkewbFirstLayerSolved(finalState) : entry.id === 'skewb-ns2' ? isSolvedSkewb(finalState) : entry.id === 'square1-obl' ? isOBLSolved(finalState) : isEPSolved(finalState));
       if (i < 2) await ui.click('lte-next');
     }
     assert.equal(new Set(seen).size, 3);
@@ -1313,11 +1314,12 @@ for (const entry of ADDITIONAL_TRAINERS) {
     assert.ok(ui.downloads.at(-1)[1].includes(result.caseId));
     await ui.click('nav', { page: 'library' });
     assert.match(ui.nodes.get('#app').innerHTML, new RegExp(`${entry.cases.length} .*cases`));
-    const item = entry.cases.find(c => c.algorithms.length > 1);
+    const item = entry.cases.find(c => c.algorithms.length > 1) || entry.cases[0];
+    const preference = item.algorithms[1] || item.algorithms[0];
     assert.ok(item);
     await ui.click('lte-detail', { id: item.id });
-    await ui.change('', { name: 'lte-algorithm', value: item.algorithms[1].id });
-    assert.equal(branch.preferences[item.id], item.algorithms[1].id);
+    await ui.change('', { name: 'lte-algorithm', value: preference.id });
+    assert.equal(branch.preferences[item.id], preference.id);
     await ui.click('close-modal');
     await ui.click('nav', { page: 'settings' });
     assert.match(ui.nodes.get('#app').innerHTML, /Algorithms & notation/);
@@ -1333,7 +1335,7 @@ for (const entry of ADDITIONAL_TRAINERS) {
     await reloaded.click('lte-reset');
     await reloaded.click('lte-confirm-reset');
     assert.equal(reloaded.snapshot().data[entry.branch].attempts.length, 0);
-    assert.equal(reloaded.snapshot().data[entry.branch].preferences[item.id], item.algorithms[1].id);
+    assert.equal(reloaded.snapshot().data[entry.branch].preferences[item.id], preference.id);
   });
 }
 
@@ -1359,4 +1361,48 @@ test('Skewb first-layer skip displays an explicit zero-move solution and keeps a
   await ui.click('nav', { page: 'insights' });
   assert.equal(ui.progressSnapshot().result.value, .4);
   assert.equal(ui.progressSnapshot().result.contributingCaseCount, 1);
+});
+
+
+test('Megaminx mixed-stage practice shows the goal, records AUF and supports stage charts and filtered resets', async () => {
+  const ui = await controller({}, () => .35);
+  const entry = ADDITIONAL_TRAINERS.find(item => item.id === 'megaminx');
+  const branch = ui.snapshot().data.megaminx;
+  const items = ['EO','CO','EP','CP'].map(group => entry.cases.find(item => item.group === group));
+  for (const [index, item] of items.entries()) {
+    branch.settings.selectedCases = [item.id];
+    ui.switchTrainer('megaminx');
+    await ui.click('lte-next');
+    const current = ui.trainerSnapshot('megaminx').current;
+    assert.equal(current.case.id, item.id);
+    const html = ui.nodes.get('#app').innerHTML;
+    assert.ok(html.includes(`${item.group} · Current step`), 'The solver must know which step to finish before timing');
+    assert.doesNotMatch(html, /class="solution"/);
+    assert.ok(isMegaminxStageSolved(applyMegaminxAlg(current.state, current.solution), item.stage));
+    ui.setTime(1000); await ui.click('lte-timer');
+    ui.setTime(4000 + index * 1000); await ui.click('lte-timer');
+    const record = branch.attempts.at(-1);
+    assert.equal(record.group, item.group);
+    assert.equal(record.initialAuf, current.initialAuf);
+    assert.equal(record.solution, current.solution);
+  }
+  assert.equal(branch.attempts.length, 4);
+  await ui.click('nav', {page: 'insights'});
+  assert.equal(ui.progressSnapshot().result.totalCases, 39);
+  for (const [group, count] of Object.entries({eo:3,co:16,ep:5,cp:15})) {
+    await ui.change('', {dataset: {progress: 'set'}, value: `megaminx-${group}`});
+    assert.equal(ui.progressSnapshot().result.totalCases, count);
+    assert.equal(ui.progressSnapshot().result.contributingCaseCount, 1);
+  }
+  await ui.change('', {dataset: {lteFilter: 'group'}, value: 'EO'});
+  await ui.click('lte-csv');
+  const csv = ui.downloads.at(-1)[1];
+  assert.ok(csv.includes('initialAuf'));
+  assert.ok(csv.includes(items[0].id));
+  assert.ok(!csv.includes(items[1].id));
+  await ui.click('lte-reset'); await ui.click('lte-confirm-reset');
+  assert.deepEqual(branch.attempts.map(item => item.group), ['CO','EP','CP']);
+  assert.equal(ui.snapshot().data.wv.attempts.length, 0);
+  const restored = validateData(JSON.parse(JSON.stringify(ui.snapshot().data)));
+  assert.deepEqual(restored.megaminx.attempts, branch.attempts);
 });

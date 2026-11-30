@@ -7,9 +7,11 @@ import { CASES_SQ1_EP } from './catalog-square1-ep.js';
 import { CASES_SKEWB_NS2 } from './catalog-skewb-ns2.js';
 import { CASES_SKEWB_FIRST_LAYER } from './catalog-skewb-first-layer.js';
 import { CASES_WINTER_VARIATION } from './catalog-winter-variation.js';
+import { CASES_MEGAMINX } from './catalog-megaminx.js';
 import { parseSquare1Alg } from './square1.js';
 import { parseSkewbAlg } from './skewb.js';
 import { parseAlg as parseCube3Alg } from './cube3.js';
+import { parseMegaminxAlg } from './megaminx.js';
 
 const edges = { cases: CASES5, casesById: new Map(CASES5.map(item => [item.id, item])), label: '5×5' };
 const centres = { cases: CASES_CENTRES, casesById: new Map(CASES_CENTRES.map(item => [item.id, item])), label: '5×5 centres' };
@@ -25,6 +27,8 @@ const skewbFirstLayer = { cases: CASES_SKEWB_FIRST_LAYER, casesById: new Map(CAS
   defaultCases: CASES_SKEWB_FIRST_LAYER.filter(item => !item.isSkip), scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised' };
 const winterVariation = { cases: CASES_WINTER_VARIATION, casesById: new Map(CASES_WINTER_VARIATION.map(item => [item.id, item])), label: '3×3 Winter Variation', orientations: [''], parseAlgorithm: parseCube3Alg,
   scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised' };
+const megaminx = { cases: CASES_MEGAMINX, casesById: new Map(CASES_MEGAMINX.map(item => [item.id, item])), label: 'Megaminx last layer', orientations: [''], parseAlgorithm: parseMegaminxAlg,
+  defaultCases: CASES_MEGAMINX.filter(item => !item.isSkip), scrambleStyles: ['provided', 'disguised'], defaultScrambleStyle: 'disguised', initialAufs: ['', 'U', 'U2', "U'", "U2'"] };
 const orientations = ['', 'y', 'y2', "y'"];
 const timingModes = ['simple', 'inspection'];
 const scrambleStyles = ['provided', 'varied'];
@@ -51,6 +55,7 @@ export const freshSQ1EPData = () => freshTrainingData(square1EP);
 export const freshSkewbNS2Data = () => freshTrainingData(skewbNS2);
 export const freshSkewbFirstLayerData = () => freshTrainingData(skewbFirstLayer);
 export const freshWinterVariationData = () => freshTrainingData(winterVariation);
+export const freshMegaminxData = () => freshTrainingData(megaminx);
 
 function object(value, label, keys) {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
@@ -125,6 +130,7 @@ function attempt(value, knownIds, catalog) {
     'timingMode', 'inspectionAudio', 'seconds', 'inspectionSeconds',
     'recallFail', 'dnf', 'assisted', 'createdAt', 'sessionId', 'scramble', 'solution',
     ...(catalog.layerAlignments ? ['layerAlignment', 'initialTop', 'initialBottom'] : []),
+    ...(catalog.initialAufs ? ['initialAuf'] : []),
   ]);
   const id = string(value.id, `${label} solve ID`);
   if (knownIds.has(id)) fail(`Duplicate ${label} solve ID: ${id}.`);
@@ -153,6 +159,8 @@ function attempt(value, knownIds, catalog) {
     solution: string(value.solution, `${label} solve solution`, { empty: true, max: 200000 }),
   };
   if (own(value, 'set')) result.set = choice(value.set, [item.set], `${label} solve set`);
+  // Older records do not acquire invented alignment metadata on import.
+  if (catalog.initialAufs && own(value, 'initialAuf')) result.initialAuf = choice(value.initialAuf, catalog.initialAufs, `${label} starting AUF`);
   if (catalog.layerAlignments) {
     // Preserve missing metadata in older results instead of inventing starting
     // turns. The UI can interpret legacy styles without rewriting history.
@@ -203,3 +211,4 @@ export const validateSQ1EPData = value => validateTrainingData(value, square1EP)
 export const validateSkewbNS2Data = value => validateTrainingData(value, skewbNS2);
 export const validateSkewbFirstLayerData = value => validateTrainingData(value, skewbFirstLayer);
 export const validateWinterVariationData = value => validateTrainingData(value, winterVariation);
+export const validateMegaminxData = value => validateTrainingData(value, megaminx);

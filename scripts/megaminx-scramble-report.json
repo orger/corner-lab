@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "cases": 39,
+    "preparedScrambles": 312,
+    "minimumTurns": 8,
+    "maximumTurns": 30,
+    "averageTurns": 17.52,
+    "method": "Weighted shortest paths through stage-specific last-layer projections; direct inverse substrings and repeated full states excluded."
+  },
+  "cases": [
+    {
+      "id": "MLL-EO-01",
+      "count": 8,
+      "min": 10,
+      "max": 15
+    },
+    {
+      "id": "MLL-EO-02",
+      "count": 8,
+      "min": 10,
+      "max": 15
+    },
+    {
+      "id": "MLL-EO-03",
+      "count": 8,
+      "min": 9,
+      "max": 14
+    },
+    {
+      "id": "MLL-CO-01",
+      "count": 8,
+      "min": 13,
+      "max": 16
+    },
+    {
+      "id": "MLL-CO-02",
+      "count": 8,
+      "min": 12,
+      "max": 14
+    },
+    {
+      "id": "MLL-CO-03",
+      "count": 8,
+      "min": 8,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-04",
+      "count": 8,
+      "min": 10,
+      "max": 13
+    },
+    {
+      "id": "MLL-CO-05",
+      "count": 8,
+      "min": 11,
+      "max": 14
+    },
+    {
+      "id": "MLL-CO-06",
+      "count": 8,
+      "min": 8,
+      "max": 12
+    },
+    {
+      "id": "MLL-CO-07",
+      "count": 8,
+      "min": 11,
+      "max": 16
+    },
+    {
+      "id": "MLL-CO-08",
+      "count": 8,
+      "min": 8,
+      "max": 13
+    },
+    {
+      "id": "MLL-CO-09",
+      "count": 8,
+      "min": 12,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-10",
+      "count": 8,
+      "min": 11,
+      "max": 12
+    },
+    {
+      "id": "MLL-CO-11",
+      "count": 8,
+      "min": 12,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-12",
+      "count": 8,
+      "min": 12,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-13",
+      "count": 8,
+      "min": 12,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-14",
+      "count": 8,
+      "min": 12,
+      "max": 15
+    },
+    {
+      "id": "MLL-CO-15",
+      "count": 8,
+      "min": 13,
+      "max": 16
+    },
+    {
+      "id": "MLL-CO-16",
+      "count": 8,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "id": "MLL-EP-01",
+      "count": 8,
+      "min": 9,
+      "max": 25
+    },
+    {
+      "id": "MLL-EP-02",
+      "count": 8,
+      "min": 9,
+      "max": 23
+    },
+    {
+      "id": "MLL-EP-03",
+      "count": 8,
+      "min": 14,
+      "max": 17
+    },
+    {
+      "id": "MLL-EP-04",
+      "count": 8,
+      "min": 13,
+      "max": 17
+    },
+    {
+      "id": "MLL-EP-05",
+      "count": 8,
+      "min": 14,
+      "max": 15
+    },
+    {
+      "id": "MLL-CP-01",
+      "count": 8,
+      "min": 22,
+      "max": 30
+    },
+    {
+      "id": "MLL-CP-02",
+      "count": 8,
+      "min": 22,
+      "max": 30
+    },
+    {
+      "id": "MLL-CP-03",
+      "count": 8,
+      "min": 19,
+      "max": 27
+    },
+    {
+      "id": "MLL-CP-04",
+      "count": 8,
+      "min": 19,
+      "max": 26
+    },
+    {
+      "id": "MLL-CP-05",
+      "count": 8,
+      "min": 17,
+      "max": 26
+    },
+    {
+      "id": "MLL-CP-06",
+      "count": 8,
+      "min": 20,
+      "max": 26
+    },
+    {
+      "id": "MLL-CP-07",
+      "count": 8,
+      "min": 18,
+      "max": 26
+    },
+    {
+      "id": "MLL-CP-08",
+      "count": 8,
+      "min": 19,
+      "max": 28
+    },
+    {
+      "id": "MLL-CP-09",
+      "count": 8,
+      "min": 19,
+      "max": 28
+    },
+    {
+      "id": "MLL-CP-10",
+      "count": 8,
+      "min": 15,
+      "max": 16
+    },
+    {
+      "id": "MLL-CP-11",
+      "count": 8,
+      "min": 15,
+      "max": 16
+    },
+    {
+      "id": "MLL-CP-12",
+      "count": 8,
+      "min": 21,
+      "max": 27
+    },
+    {
+      "id": "MLL-CP-13",
+      "count": 8,
+      "min": 22,
+      "max": 27
+    },
+    {
+      "id": "MLL-CP-14",
+      "count": 8,
+      "min": 24,
+      "max": 26
+    },
+    {
+      "id": "MLL-CP-15",
+      "count": 8,
+      "min": 24,
+      "max": 26
+    }
+  ]
+}

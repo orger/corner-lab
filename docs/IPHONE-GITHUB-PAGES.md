@@ -12,12 +12,7 @@ On the iPhone, reconnect and reopen Corner Lab; when **Update ready** appears,
 choose **Update** while no timer is running. The update keeps the device's data.
 For the Mac version, close Corner Lab and reopen the newly built app bundle.
 
-Version 1.10.0 adds **3×3 · Winter Variation** with all 27 cases, preferred
-algorithm choices, disguised scrambles, both timers and separate statistics.
-Start white down and green front; finish the last F2L pair and last-layer
-orientation before PLL. All nine trainers share their features on both
-platforms. Existing histories and settings are preserved; older backups gain
-an empty WV history.
+Version 1.11.0 adds **Megaminx · Last layer**, with all 39 EO, CO, EP and CP cases from the supplied CubeSkills sheet, both timers, independent statistics and five progress-chart choices. Start grey up and pink front, then complete the indicated stage. All ten trainers share their features on both platforms. Existing histories and settings are preserved; older backups gain an empty Megaminx history.
 
 ## Publish the trainer
 
@@ -59,7 +54,7 @@ If you prefer branch-based Pages publishing, copy the **contents** of `dist/web`
 
 1. Open the published [cubing.orger.org](https://cubing.orger.org) address in Safari while online.
 2. Open Safari's **Share** menu, choose **Add to Home Screen**, and enable **Open as Web App** if offered. Add Corner Lab. [Apple's installation guide](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios) shows the current controls.
-3. Launch Corner Lab from its new icon while still online and wait for **Ready offline**. This saves the app and all nine trainers on the phone: 2×2, 3×3 Winter Variation, both 5×5 trainers, Square-1 cube shape / OBL / EP, and Skewb first layer / NS2. Without a connection, the status reads **Offline · ready to practise**.
+3. Launch Corner Lab from its new icon while still online and wait for **Ready offline**. This saves the app and all ten trainers on the phone: 2×2, 3×3 Winter Variation, both 5×5 trainers, Square-1 cube shape / OBL / EP, Skewb first layer / NS2, and Megaminx last layer. Without a connection, the status reads **Offline · ready to practise**.
 4. Try opening it with the connection disabled before relying on it away from home. The first load and downloading future versions require internet access.
 
 Tap the large timer or use the on-screen buttons for inspection and solving. **Cancel** stops timing without recording a result. Switching away from the app or locking the phone also cancels an unfinished attempt; it does not resume automatically. The app asks the browser to keep the screen awake during timing where supported.

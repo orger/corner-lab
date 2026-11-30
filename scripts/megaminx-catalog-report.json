@@ -1,0 +1,48 @@
+{
+  "title": "Megaminx 4 Look Last Layer",
+  "authors": [
+    "Feliks Zemdegs",
+    "Andy Klise"
+  ],
+  "publisher": "CubeSkills",
+  "sourceUrl": "https://www.cubeskills.com/uploads/pdf/tutorials/intermediate-megaminx-techniques.pdf",
+  "tutorialUrl": "https://www.cubeskills.com/tutorials/intermediate-megaminx-techniques",
+  "transcribed": "2026-11-30",
+  "cases": 39,
+  "algorithms": 39,
+  "groupCounts": {
+    "EO": 3,
+    "CO": 16,
+    "EP": 5,
+    "CP": 15
+  },
+  "referenceGrip": "Grey U; front pink, right yellow, back-right blue, back-left orange, left green.",
+  "corrections": [
+    {
+      "caseId": "MLL-EP-05",
+      "finishingAuf": "U",
+      "reason": "Aligns the completed edges to the centre colours shown in the source diagram."
+    }
+  ],
+  "referenceRegrips": [
+    {
+      "caseId": "MLL-CP-05",
+      "regrip": "y'"
+    },
+    {
+      "caseId": "MLL-CP-08",
+      "regrip": "y"
+    },
+    {
+      "caseId": "MLL-CP-10",
+      "regrip": "y"
+    },
+    {
+      "caseId": "MLL-CP-11",
+      "regrip": "y'"
+    }
+  ],
+  "sourceDiagramsVerified": 39,
+  "allLowerLayersPreserved": true,
+  "allPreviousStagesPreserved": true
+}

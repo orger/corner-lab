@@ -1,0 +1,57 @@
+/** Build verified alternative last-layer routes. Small stage projections discard
+ * only later-step details; no whole-puzzle random walk or identity padding. */
+import fs from 'node:fs';
+import { CASES_MEGAMINX as cases } from '../app/catalog-megaminx.js';
+import { solvedMegaminx,applyMegaminxAlg,inverseMegaminx,rotationlessMegaminxAlg,simplifyMegaminxAlg,parseMegaminxAlg,megaminxStateKey,megaminxCaseKey,isMegaminxStageSolved,isMegaminxLowerSolved,MEGAMINX_AUFS } from '../app/megaminx.js';
+const identity=solvedMegaminx(),data={},report=[];
+let seed=0x581a42fc;const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
+const contains=(text,part)=>` ${text} `.includes(` ${part} `);
+const count=text=>parseMegaminxAlg(text).length;
+const compose=(state,permutation)=>permutation.map(i=>state[i]);
+for(const stage of ['eo','co','ep','cp']){
+  const stageCases=cases.filter(c=>c.stage===stage),all=[];
+  for(const item of stageCases)for(const a of item.algorithms)for(const direction of [a.alg,inverseMegaminx(a.alg)])for(const auf of MEGAMINX_AUFS)all.push(rotationlessMegaminxAlg(`${auf} ${direction} ${inverseMegaminx(auf)}`));
+  if(stage!=='cp')all.push(...MEGAMINX_AUFS.filter(Boolean));
+  const macros=[...new Set(all)].filter(Boolean).map(text=>({text,cost:count(text),permutation:applyMegaminxAlg(identity,text)}));
+  const nodes=[{state:identity,key:megaminxCaseKey(identity,stage)}],indices=new Map([[nodes[0].key,0]]);
+  for(let i=0;i<nodes.length;i++){
+    const node=nodes[i];node.edges=[];
+    for(let m=0;m<macros.length;m++){
+      const state=compose(node.state,macros[m].permutation),key=megaminxCaseKey(state,stage);
+      if(!indices.has(key)){indices.set(key,nodes.length);nodes.push({state,key});}
+      node.edges.push(indices.get(key));
+    }
+    if(nodes.length>500)throw new Error(`${stage}: projection should stay small.`);
+  }
+  const expected={eo:16,co:81,ep:60,cp:60}[stage];if(nodes.length!==expected)throw new Error(`${stage}: ${nodes.length} states rather than ${expected}.`);
+  console.log(`${stage}: ${nodes.length} states; ${macros.length} verified transitions per state.`);
+  for(const item of stageCases){
+    const direct=item.algorithms.map(a=>rotationlessMegaminxAlg(inverseMegaminx(a.alg)));
+    const allowed=macros.map(m=>!direct.some(d=>contains(m.text,d)));
+    const target=indices.get(item.caseKey);if(target===undefined)throw new Error(`${item.id}: target outside graph.`);
+    const results=new Set();
+    for(let attempt=0;attempt<320;attempt++){
+      const trialAllowed=allowed.map(value=>value&&(attempt<12||random()>.35)),weights=macros.map(m=>m.cost*(.15+2*random())+random()*5),distance=nodes.map(()=>Infinity),paths=nodes.map(()=>''),visited=new Set();distance[0]=0;
+      for(let iteration=0;iteration<nodes.length;iteration++){
+        let next=-1;for(let i=0;i<nodes.length;i++)if(!visited.has(i)&&(next<0||distance[i]<distance[next]))next=i;
+        if(next<0||!Number.isFinite(distance[next]))break;if(next===target)break;visited.add(next);
+        for(let m=0;m<macros.length;m++){if(!trialAllowed[m])continue;const dest=nodes[next].edges[m];if(visited.has(dest))continue;const cost=distance[next]+weights[m];if(cost<distance[dest]){distance[dest]=cost;paths[dest]=`${paths[next]} ${macros[m].text}`;}}
+      }
+      const text=simplifyMegaminxAlg(paths[target]);if(!text||count(text)>46||direct.some(d=>contains(text,d)))continue;
+      let state=identity;const visitedStates=new Set([megaminxStateKey(state)]);let repeated=false;
+      for(const token of text.split(' ')){state=applyMegaminxAlg(state,token);const key=megaminxStateKey(state);if(visitedStates.has(key)){repeated=true;break;}visitedStates.add(key);}
+      if(repeated)continue;
+      if(!isMegaminxLowerSolved(state)||megaminxCaseKey(state,stage)!==item.caseKey)throw new Error(`${item.id}: projection mismatch.`);
+      for(const a of item.algorithms)if(!isMegaminxStageSolved(applyMegaminxAlg(state,a.alg),stage))throw new Error(`${item.id}: solution failed.`);
+      results.add(text);
+    }
+    if(results.size<4)throw new Error(`${item.id}: only ${results.size} alternative routes.`);
+    data[item.id]=[...results].sort((a,b)=>count(a)-count(b)||a.localeCompare(b)).slice(0,8);
+    const lengths=data[item.id].map(count);report.push({id:item.id,count:lengths.length,min:Math.min(...lengths),max:Math.max(...lengths)});
+    console.log(`${item.id}: ${lengths.length} routes ${Math.min(...lengths)}–${Math.max(...lengths)} turns`);
+  }
+}
+const lengths=Object.values(data).flat().map(count),metadata={cases:cases.length,preparedScrambles:lengths.length,minimumTurns:Math.min(...lengths),maximumTurns:Math.max(...lengths),averageTurns:Number((lengths.reduce((a,b)=>a+b,0)/lengths.length).toFixed(2)),method:'Weighted shortest paths through stage-specific last-layer projections; direct inverse substrings and repeated full states excluded.'};
+fs.writeFileSync(new URL('../app/data-megaminx.js',import.meta.url),`/** Generated by scripts/build-megaminx-scrambles.mjs.\n * Verified alternative routes preserve completed stages and the selected case. */\nexport const MEGAMINX_SCRAMBLE_SOURCE = ${JSON.stringify(metadata,null,2)};\nexport const MEGAMINX_SCRAMBLES = ${JSON.stringify(data,null,2)};\n`);
+fs.writeFileSync(new URL('./megaminx-scramble-report.json',import.meta.url),JSON.stringify({metadata,cases:report},null,2)+'\n');
+console.log(metadata);

@@ -395,7 +395,7 @@ node scripts/build-skewb-catalog.mjs
 node --test tests/skewb.test.js tests/trainer-expansion-storage.test.js
 ```
 
-All nine Corner Lab trainers share timing and statistics code but retain
+All ten Corner Lab trainers share timing and statistics code but retain
 independent histories. Full-set charts average the recent means of individual
 cases with equal weight; practice speed rankings use recent clean medians.
 Neither graph values nor historical algorithm text are rewritten during a
@@ -472,3 +472,38 @@ The build-time solver is [cubejs](https://github.com/ldez/cubejs), pinned to
 commit `6b3da493894d9aed54f4c8aafccadbe676e745b5`. Its MIT-licensed source and
 copyright notices are retained in `scripts/vendor/cubejs`; the app uses only
 the prepared scramble data and needs no solver download.
+
+
+## Megaminx last layer
+
+The supplied `intermediate-megaminx-techniques.pdf` is titled **Megaminx 4 Look
+Last Layer**, developed by **Feliks Zemdegs and Andy Klise** for CubeSkills.
+All 39 functional sequences are included in page/reading order within their
+stages: EO3, CO16, EP5 and CP15. The original PDF and its illustrations are
+excluded from the website and repository release. Diagrams are drawn from
+Corner Lab's own simulated sticker states.
+
+Algorithms use Megaminx face turns of 72 degrees. A two-click turn and its
+inverse have different endpoints; source primes are preserved. BR denotes the
+upper back-right face and y a whole-puzzle rotation around U. Original grouped
+source text is retained alongside normalized executable sequences; a finishing
+y regrip is explicit where needed to use a common setup reference. EP05 also
+includes a final U alignment: the printed sequence leaves the edges one click
+from their centres. This alignment makes its setup match the source diagram
+and completes the edge-permutation goal; the original sequence is retained.
+
+The reference has grey U, pink F, yellow R, blue BR, orange BL and green L.
+Every setup must preserve all pieces outside the last layer. Each stage checks
+its prerequisites and goal separately: EO allows corner orientation and
+permutation to vary; CO retains oriented edges; EP retains orientation; CP
+also retains edge permutation and finishes the entire puzzle.
+
+Rebuild the catalogue with `node scripts/build-megaminx-catalog.mjs`; the
+source transcription and diagram facts are in `scripts/megaminx-catalog-source.json`.
+Rebuild the 312 disguised routes with `node scripts/build-megaminx-scrambles.mjs`.
+A weighted search through each stage's last-layer states produces eight
+alternative routes per case, 8–30 face turns before the optional starting U
+alignment. Direct-inverse substrings and repeated full states are excluded.
+Every route is checked against the stage pattern and its PDF solution.
+The app chooses from the prepared data; no external solver or runtime download
+is required. Both builders produce deterministic output and validation reports.

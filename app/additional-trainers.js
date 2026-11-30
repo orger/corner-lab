@@ -11,6 +11,9 @@ import { createSkewbFirstLayerDrill, previewSkewbFirstLayerState } from './skewb
 import { CASES_WINTER_VARIATION } from './catalog-winter-variation.js';
 import { createWinterVariationDrill, previewWinterVariationState } from './winter-variation.js';
 import { cubeSVG3 } from './cubeview3.js';
+import { CASES_MEGAMINX } from './catalog-megaminx.js';
+import { createMegaminxDrill, previewMegaminxState } from './megaminx-drill.js';
+import { megaminxSVG } from './megaminx-view.js';
 
 const square1Moves = '(a,b) turns the top and bottom in 30° steps, clockwise when viewed from outside that layer. / slices the right half by 180°. Only slice when both layers have a gap along the cut.';
 const square1Preview = alg => applySquare1Alg(solvedSquare1(), inverseSquare1(alg));
@@ -27,6 +30,37 @@ const oblSource = 'The 185 OBL cases from Malte Ihlefeld’s Alg-Trainers, inclu
 const epSource = 'All 99 edge-permutation cases from Sarah Strong’s Square-1 EP collection: 49 without parity and 50 with parity. Start with both layers oriented and corners permuted; the solved skip is excluded.';
 
 export const ADDITIONAL_TRAINERS = [
+  {
+    id: 'megaminx', label: 'Megaminx · Last layer', branch: 'megaminx', cases: CASES_MEGAMINX,
+    progressGroups: ['EO', 'CO', 'EP', 'CP'],
+    options: {
+      kind: 'megaminx', setId: 'MLL', buildDrill: createMegaminxDrill,
+      previewState: previewMegaminxState, diagram: megaminxSVG,
+      presentation: {
+        noun: 'last-layer', singular: 'last-layer', title: 'Learn the four last-layer steps.', eyebrow: 'MEGAMINX / LAST LAYER',
+        intro: 'Orient the edges and corners, then place them. Practise each step or mix your selection.',
+        sourceNote: 'All 39 cases from the CubeSkills Megaminx 4 Look Last Layer sheet by Feliks Zemdegs and Andy Klise: 3 EO, 16 CO, 5 EP and 15 CP. Case numbers follow the sheet in reading order within each step.',
+        libraryTitle: '39 last-layer cases. Four steps.', libraryIntro: 'Select EO, CO, EP or CP groups, or choose individual cases from the supplied sheet.',
+        selectionHelp: 'EO: orient edges. CO: orient corners. EP: place edges. CP: place corners. You can practise any combination; the current step is shown above the scramble.',
+        setupTitle: 'SETUP FROM A SOLVED MEGAMINX',
+        setupHelp: 'Start fully solved with grey up and pink front, matching the reference below. Apply each turn and rotation, then practise the step shown.',
+        referenceHelp: 'Reference grip: grey U, pink F, yellow R, blue BR, orange BL and green L. The diagram is viewed from above, with F at the bottom. Keep this frame and follow every y rotation in the algorithm.',
+        previewHelp: 'The pentagon shows the top and adjacent side stickers. Match side colours to their centres when practising permutation. Complete only the current step, keeping the earlier steps solved.',
+        solutionHelp: 'Follow the full sequence, including any starting U alignment and y rotations. The other layers must remain solved.',
+        stageGoals: {
+          EO: 'Orient all five top edges. Corner orientation and piece permutation may remain unsolved.',
+          CO: 'Orient all five top corners, keeping the edges oriented. The entire top should have one colour; permutation may remain unsolved.',
+          EP: 'Place all five top edges, preserving the oriented top. Corner permutation may remain unsolved.',
+          CP: 'Place the five top corners and finish the puzzle, including any final U alignment.',
+        },
+        caseHelp: 'The algorithm and case number follow your CubeSkills sheet. This diagram shows its reference setup. During practice, the reveal includes any starting alignment needed for the generated setup.',
+        moveHelp: 'Each face turn is 72° clockwise when looking directly at that face. A prime reverses it. 2 means 144° clockwise; 2′ means 144° anticlockwise, a different turn. BR and BL are the upper back-right and back-left faces. y rotates the whole puzzle 72° around the top axis.',
+        providedLabel: 'Inverse PDF algorithm', insightsTitle: 'Make each last-layer step fluent.',
+        notationHTML: '<p>The supplied CubeSkills sheet is titled <strong>Megaminx 4 Look Last Layer</strong>, by Feliks Zemdegs and Andy Klise. This trainer includes all 39 EO, CO, EP and CP cases in source reading order.</p><p>Start fully solved, grey up and pink front. EO orients edges; CO orients corners; EP places edges; CP places corners. Every drill preserves the other layers and the steps that precede it. The current training step is shown before timing.</p><p><strong>Megaminx notation:</strong> R, U, F, L, BR and BL name faces. A single turn is 72° clockwise viewed directly at that face. A prime reverses it; 2 and 2′ are opposite 144° turns and are not interchangeable. BR is upper back-right; BL is upper back-left. y turns the whole puzzle 72° around the top axis. Parentheses group triggers; a repeated bracketed sequence is expanded in the practice solution.</p><p>Use Disguised scramble for varied setups and starting U alignment, or Inverse PDF algorithm to practise the reference directly. The reveal gives the complete solution from your generated setup. Insights can show the whole collection or an individual EO, CO, EP or CP progress chart.</p>',
+        presetHint: 'e.g. CO cases to learn', exportName: 'Megaminx-Last-Layer',
+      },
+    },
+  },
   {
     id: 'winter-variation', label: '3×3 · Winter Variation', branch: 'wv', cases: CASES_WINTER_VARIATION,
     options: {

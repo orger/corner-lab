@@ -51,3 +51,10 @@ Ludovic Fernandez (https://github.com/ldez/cubejs), commit
 6b3da493894d9aed54f4c8aafccadbe676e745b5. This build-time dependency is
 distributed under the MIT license; its full license and copyright notice
 are retained in the vendored source under scripts/vendor/cubejs.
+
+Megaminx last-layer functional algorithm sequences come from the user-supplied
+CubeSkills Megaminx 4 Look Last Layer sheet, developed by Feliks Zemdegs and
+Andy Klise. All 39 EO/CO/EP/CP cases are retained in source reading order.
+The original PDF, artwork and explanatory prose are not included in releases.
+The Megaminx simulator, generated diagrams and trainer integration are
+Corner Lab code. These sources do not endorse the application.

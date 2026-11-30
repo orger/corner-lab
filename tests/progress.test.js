@@ -4,6 +4,7 @@ import { rollingSetProgress, progressCoordinates, progressSets, createProgressVi
 import { CASES_SKEWB_FIRST_LAYER } from '../app/catalog-skewb-first-layer.js';
 import { CASES_SKEWB_NS2 } from '../app/catalog-skewb-ns2.js';
 import { CASES_WINTER_VARIATION } from '../app/catalog-winter-variation.js';
+import { CASES_MEGAMINX } from '../app/catalog-megaminx.js';
 
 const at = (caseId, seconds, day, extras = {}) => ({ caseId, seconds, createdAt: `2026-10-${String(day).padStart(2, '0')}T12:00:00.000Z`, mode: 'last-layer', timingMode: 'simple', ...extras });
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} should equal ${expected}`);
@@ -231,6 +232,50 @@ test('Winter Variation progress includes all 27 cases, weights recent case means
   change('set', 'winter-variation');
   view.content({ trainer: 'winter-variation' });
   assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [2, 3].map(day => at('', 0, day).createdAt));
+  assert.deepEqual(data, before);
+});
+
+test('Megaminx full-set and stage progress use independent recent case windows and retain zoom dates', () => {
+  const [eo, co, ep, cp] = ['EO', 'CO', 'EP', 'CP'].map(group => CASES_MEGAMINX.find(item => item.group === group));
+  assert.ok(eo && co && ep && cp);
+  const foreign = CASES_WINTER_VARIATION[0];
+  const data = {
+    megaminx: { settings: { selectedCases: [eo.id] }, attempts: [
+      at(eo.id, 2, 1), at(eo.id, 4, 2), at(co.id, 10, 3), at(eo.id, 6, 4),
+      at(ep.id, 20, 5), at(cp.id, 30, 6), at(foreign.id, 999, 7),
+    ] },
+    wv: { attempts: [at(foreign.id, 40, 3)] },
+  };
+  const before = structuredClone(data);
+  const additionalSets = [
+    { id: 'megaminx', label: 'Megaminx · Last layer', branch: 'megaminx', cases: CASES_MEGAMINX },
+    ...['EO', 'CO', 'EP', 'CP'].map(group => ({ id: `megaminx-${group.toLowerCase()}`, label: `Megaminx · ${group}`, branch: 'megaminx', cases: CASES_MEGAMINX.filter(item => item.group === group) })),
+    { id: 'winter-variation', label: '3×3 · Winter Variation', branch: 'wv', cases: CASES_WINTER_VARIATION },
+  ];
+  const view = createProgressView({ getData: () => data, render() {}, additionalSets });
+  const change = (field, value) => view.change({ target: { dataset: { progress: field }, value } });
+  change('window', '2');
+  view.content({ trainer: 'megaminx' });
+  const result = view.snapshot().result;
+  assert.equal(view.snapshot().setId, 'megaminx');
+  assert.equal(result.value, 16.25, 'EO recent mean is 5; each of the four practised cases contributes once');
+  assert.equal(result.totalCases, CASES_MEGAMINX.length, 'full-set coverage ignores the smaller practice selection');
+  assert.equal(result.contributingCaseCount, 4);
+  assert.equal(result.missingCaseCount, CASES_MEGAMINX.length - 4);
+  assert.equal(result.points.length, 6, 'foreign trainer IDs cannot enter the Megaminx curve');
+  change('range-start', '1');
+  change('range-end', '3');
+  change('set', 'megaminx-co');
+  view.content({ trainer: 'megaminx' });
+  assert.equal(view.snapshot().result.value, 10);
+  assert.equal(view.snapshot().result.totalCases, CASES_MEGAMINX.filter(item => item.group === 'CO').length);
+  assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [at('', 0, 3).createdAt]);
+  change('set', 'megaminx');
+  view.content({ trainer: 'megaminx' });
+  assert.deepEqual(view.snapshot().displayedPoints.map(item => item.date), [2, 3, 4].map(day => at('', 0, day).createdAt));
+  change('set', 'winter-variation');
+  view.content({ trainer: 'megaminx' });
+  assert.equal(view.snapshot().result.value, 40);
   assert.deepEqual(data, before);
 });
 

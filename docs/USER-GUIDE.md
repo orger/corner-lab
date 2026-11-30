@@ -2,11 +2,11 @@
 
 Corner Lab trains 2×2 CLL, EG1, EG2, recognition AUF, finishing AUF, and short
 one-look solutions with the first face on the bottom. It also trains 3×3 Winter Variation, 5×5 last
-two edges, last two centres, Square-1 cube shape, OBL and EP, and Skewb first layer and NS2.
-Choose one of the nine trainers from the selector beside the
+two edges, last two centres, Square-1 cube shape, OBL and EP, Skewb first layer and NS2, and Megaminx last layer.
+Choose one of the ten trainers from the selector beside the
 app name. You use your physical cube and record times with the keyboard, a
 button, or manual entry. The following practice instructions describe the 2×2
-trainer; see [Winter Variation](#3x3-winter-variation), [5X5-GUIDE.md](5X5-GUIDE.md) for 5×5 practice and
+trainer; see [Megaminx last layer](#megaminx-last-layer), [Winter Variation](#3x3-winter-variation), [5X5-GUIDE.md](5X5-GUIDE.md) for 5×5 practice and
 [Square-1 cube shape](#square-1-cube-shape), [OBL and EP](#square-1-obl-and-ep),
 [Skewb first layer](#skewb-first-layer), and [Skewb NS2](#skewb-ns2) below for their goals and notation.
 
@@ -353,11 +353,12 @@ slowest typical time, most inconsistency, or least practice. Small groups show
 ## Track progress across a complete algorithm set
 
 Open **Insights** in any trainer and use the **Full-set progress** card. Its
-**Full algorithm set** selector offers fifteen choices:
+**Full algorithm set** selector offers twenty choices:
 
 - 2×2 CLL, EG1, or EG2 individually.
 - CLL + EG1, CLL + EG2, EG1 + EG2, or all three together.
 - 3×3 Winter Variation.
+- Megaminx last layer as a whole, or EO, CO, EP and CP individually.
 - 5×5 last two edges or 5×5 last two centres.
 - Square-1 cube shape, OBL, or EP.
 - Skewb first layer or NS2.
@@ -462,7 +463,7 @@ preferred and personal algorithms, saved practices, and all results. **Import
 backup…** validates its structure and personal algorithms before asking to
 replace the current data. Import replaces data; it does not merge histories.
 
-One backup contains all nine trainers. Each retains its own case selection,
+One backup contains all ten trainers. Each retains its own case selection,
 preferred algorithms, settings, practices and results. Backups from older
 versions load with new trainers empty; their recorded times and algorithm text
 are preserved. CSV exports and filtered resets affect the current trainer only.
@@ -536,7 +537,7 @@ recall focus work as in the other trainers. Inspection and solve times are
 recorded separately. Insights includes inspection averages and percentages
 under 15, 12 and 8 seconds, as well as the full-set progress chart and its date
 sliders. Filters, CSV exports and resets apply only to Square-1 results. Full
-backups include all nine trainers. Older backups gain independent empty sections
+backups include all ten trainers. Older backups gain independent empty sections
 for trainers they did not yet contain, while their existing histories stay unchanged.
 
 This mode practises cube-shape recognition and execution. It does not train
@@ -602,6 +603,59 @@ regardless of the selected practice subset. Each practised case contributes
 equally through the mean of its latest up to N eligible solves. Cases with no
 solves are omitted; this chart average is distinct from the clean median used
 for speed-focused practice.
+
+## Megaminx last layer
+
+Choose **Megaminx · Last layer**. It follows the supplied CubeSkills
+**Megaminx 4 Look Last Layer** sheet by **Feliks Zemdegs and Andy Klise**,
+including every listed EO, CO, EP and CP case. Numbers run in reading order
+within each stage; the numbering restarts for the next stage.
+
+| Step | Cases | When to stop |
+| --- | ---: | --- |
+| EO — edge orientation | 3 | All five upper edges are oriented; corners and permutation can remain unsolved |
+| CO — corner orientation | 16 | All five upper corners are oriented and the upper edges remain oriented |
+| EP — edge permutation | 5 | All five upper edges are correctly placed and the top remains oriented; corners can remain permuted |
+| CP — corner permutation | 15 | The puzzle is solved, including final upper-layer alignment |
+
+The lower layers must remain solved in every stage. Choose whole groups in
+**Build your practice**, or individual cases in **Case library**. Mixed-stage
+practice displays the current **EO, CO, EP or CP** goal above the scramble;
+the case name and solution remain hidden until reveal.
+
+Start each setup fully solved, **grey up and pink front**. Around the top,
+the other faces are **R yellow, BR blue, BL orange and L green**. The top-view
+diagram places F at the bottom and shows the actual side stickers and centres.
+Use the matching physical faces if your Megaminx has a different colour scheme.
+
+A face turn is **72° clockwise**, viewed directly from outside that face.
+**U2/R2** mean two clockwise clicks (144°); **U2′/R2′** mean two anticlockwise
+clicks. Unlike a cube, **2 and 2′ are not interchangeable**. **BR** is the upper
+back-right face. **y** rotates the entire puzzle 72° in the U direction;
+**y′** reverses that rotation. Parentheses on the sheet group triggers; repeated
+sequences are expanded in the full practice solution. Any finishing regrip
+needed to return to the common reference is included explicitly. EP case 5
+includes a final U so that its completed edges align with their centres.
+
+**Inverse PDF algorithm** gives the direct reference setup. **Disguised
+scramble** varies the setup route and starting U alignment. The reveal includes
+the starting correction and the complete solution from that exact setup.
+These are targeted practice setups, not competition random-state scrambles.
+
+Balanced, Learning, speed, slowest/fastest N, recall and least-practised modes
+work as in the other trainers. Both timer options, optional 8/12-second cues,
+manual time entry, inspection averages and percentages under 15/12/8 seconds
+are available. Megaminx keeps an independent history; results retain the case,
+step, algorithm, setup style, starting U alignment and timing conditions.
+
+In **Insights**, the **Full algorithm set** selector offers **Megaminx · Last
+layer** plus separate **EO, CO, EP and CP** charts. Each curve averages recent
+case means equally, using the chosen N. Date sliders retain their selection
+while changing chart options. Filter the results by step or case to reset a
+subset; a reset leaves the catalogue and preferences intact. CSV includes the
+exact setup and full solution. Full backups include Megaminx and all existing
+trainers; importing an older backup preserves its histories and initializes
+only the new trainer sections.
 
 ## 3x3 Winter Variation
 
